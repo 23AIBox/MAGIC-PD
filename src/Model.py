@@ -109,7 +109,7 @@ class FeatureFusionModule(nn.Module):
 
 
 
-class HybridSensor(nn.Module):
+class SensorB(nn.Module):
     def __init__(self, num_classes=2, base_model='resnext', fusion_dim=512,
                  transformer_depth=3, transformer_dim=512, fusion_method='concat', pos_embedding_enable=True):
         super().__init__()
@@ -180,7 +180,7 @@ class HybridSensor(nn.Module):
 
 
 
-class HybridAudio(nn.Module):
+class AudioB(nn.Module):
 
     def __init__(self, num_classes=2, base_model='EfficientNet-B0', fusion_dim=512,
                  block_height=256, block_width=256, overlap_ratio=0.5,
@@ -534,8 +534,8 @@ class MAGIC_PD(nn.Module):
 
         self.modality_dropout_rate = modality_dropout_rate
         
-        self.audio_model = HybridAudio(num_classes=2, base_model='EfficientNet-B0', block_height=256, block_width=256, overlap_ratio=0.5)
-        self.sensor_model = HybridSensor(num_classes=2, base_model='resnext', pos_embedding_enable=True)
+        self.audio_model = AudioB(num_classes=2, base_model='EfficientNet-B0', block_height=256, block_width=256, overlap_ratio=0.5)
+        self.sensor_model = SensorB(num_classes=2, base_model='resnext', pos_embedding_enable=True)
 
         audio_feature_dim = self.audio_model.transformer_dim
         sensor_feature_dim = self.sensor_model.transformer_dim

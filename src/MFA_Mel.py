@@ -38,7 +38,7 @@ from datetime import datetime
 import sys
 
 
-class EnhancedAdaptiveSTFT_Torch:
+class MFA_Mel:
     def __init__(self, sr, base_win=512, dynamic_range=3584,
                  alpha=0.5, beta=0.3, gamma=0.2,
                  feature_hop_ratio=0.25, target_duration=10.0, target_time_frames=1024, n_mels=256, fmin=0, fmax=None,
@@ -185,7 +185,7 @@ class AudioUtil():
         if aud_np.ndim == 2:
             aud_np = aud_np[0]
             
-        processor = EnhancedAdaptiveSTFT_Torch(
+        processor = MFA_Mel(
             sr=sr,
             base_win=base_win,
             dynamic_range=dynamic_range,
@@ -203,26 +203,4 @@ class AudioUtil():
             spec_tensor = spec_tensor.unsqueeze(0)
 
         return spec_tensor
-
-
-
-class SensorUtil():
-    @staticmethod
-    def multi_SSQ_CWT(data, fs=100, freqs=np.linspace(1, 30, 256), wavelet='morlet'):
-        if isinstance(data, torch.Tensor):
-            data_np = data.cpu().numpy()
-        else:
-            data_np = data
-        transformed_list = []
-        freqs = np.logspace(np.log10(np.min(freqs)), np.log10(np.max(freqs)), num=len(freqs))
-        for ch in range(3):
-            signal = data_np[ch, :]
-            Tx, Wx, ssq_freqs, scales = ssq_cwt(signal, wavelet, fs=fs, scales='log-piecewise', ssq_freqs=freqs)
-            if isinstance(Tx, torch.Tensor):
-                Tx = Tx.abs().cpu().numpy()
-            else:
-                Tx = np.abs(Tx)
-            transformed_list.append(Tx)
-        transformed_data = np.stack(transformed_list, axis=0)
-        return torch.from_numpy(transformed_data).float()
 
