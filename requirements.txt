@@ -1,0 +1,16 @@
+python>=3.10
+torch>=2.3.0
+torchvision>=0.18.0
+timm>=1.0.15
+einops
+librosa
+ssqueezepy
+PyWavelets
+numpy
+pandas
+scipy
+h5py
+scikit-learn
+matplotlib
+seaborn
+tqdm
